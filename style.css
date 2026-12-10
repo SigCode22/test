@@ -52,7 +52,7 @@ button, select { font: inherit; color: inherit; }
 .hero[data-sky="storm"]        { --top: #272a52; --bot: #434b7c; }
 .hero[data-sky="fog"]          { --top: #4a6278; --bot: #5f7a91; }
 
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
 .brand { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
 .pick { display: flex; align-items: center; gap: 8px; }
 .pick label { font-size: 14px; opacity: .92; }
@@ -73,11 +73,11 @@ button, select { font: inherit; color: inherit; }
 
 /* 数字がとても大きい。絵の手前にかさなる */
 .temp { position: relative; z-index: 1; margin: 0; display: flex; align-items: baseline; line-height: .86; font-weight: 800; }
-.temp .int { font-size: clamp(120px, 40vw, 210px); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.temp .dec { font-size: clamp(44px, 13vw, 76px); margin-left: .04em; opacity: .95; }
+.temp .int { font-size: clamp(72px, 40vw, 210px); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.temp .dec { font-size: clamp(28px, 13vw, 76px); margin-left: .04em; opacity: .95; }
 .temp .dec:empty { display: none; }
 .temp .dec::before { content: "."; }
-.temp .unit { font-size: clamp(30px, 9vw, 52px); font-weight: 700; margin-left: .1em; align-self: baseline; }
+.temp .unit { font-size: clamp(20px, 9vw, 52px); font-weight: 700; margin-left: .1em; align-self: baseline; }
 
 .cond { margin: 14px 0 0; font-size: 26px; font-weight: 800; letter-spacing: .02em; }
 
@@ -144,6 +144,14 @@ button, select { font: inherit; color: inherit; }
   .screen { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; padding: 24px; align-items: stretch; }
   .hero { border-radius: 40px; min-height: calc(100vh - 48px); }
   .sheet { padding: 12px 8px 24px; align-self: center; }
+}
+
+/* とてもせまい画面（ズームを大きくした時など）は、おすすめを縦に並べる */
+@media (max-width: 340px) {
+  .picks ul { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; gap: 10px; }
+  .facts > div, .facts > div:first-child { padding: 0; border-left: 0; }
+  .actions .btn, .notify .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

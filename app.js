@@ -150,8 +150,8 @@
       intEl.textContent = t.int; decEl.textContent = t.dec;
       el.temp.setAttribute('aria-label', 'いまの気温 ' + t.int + '.' + t.dec + '度');
       el.cond.textContent = MWB.weatherText(fc.code);
-      setVal(el.max, String(Math.round(fc.maxC)), '度');
-      setVal(el.min, String(Math.round(fc.minC)), '度');
+      setVal(el.max, String(Math.round(fc.maxC)), '℃');
+      setVal(el.min, String(Math.round(fc.minC)), '℃');
       setVal(el.rain, String(fc.rainMax6h), '%');
       el.rainbar.style.width = fc.rainMax6h + '%';
     } else {

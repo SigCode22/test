@@ -1,5 +1,5 @@
 // sw.js : 画面のファイルだけを覚えておく（ネットがなくても開ける）。天気のデータは覚えない。
-var NAME = 'mwb-v2';
+var NAME = 'mwb-v3';
 var FILES = ['./', 'index.html', 'style.css', 'weather.js', 'app.js', 'icon.svg', 'icon-180.png', 'manifest.webmanifest'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(NAME).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));

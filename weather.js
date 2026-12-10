@@ -141,7 +141,7 @@
     var kind = adviceKind(fc);
     if (kind === 'wait' || kind === 'calm') return null;
     if (sent && sent[kind] === key) return null;
-    return { kind: kind, title: 'マイ天気ボード', body: cityName + ' ' + Math.round(fc.nowC) + '度：' + ADVICE_TEXT[kind] };
+    return { kind: kind, title: 'マイ天気ボード', body: cityName + ' ' + Math.round(fc.nowC) + '℃：' + ADVICE_TEXT[kind] };
   }
 
   // 大きい数字と、小さい小数に分ける
