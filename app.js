@@ -141,6 +141,7 @@
 
     var kind = fc ? MWB.skyKind(fc.code, fc.isDay) : 'cloud-day';
     el.hero.setAttribute('data-sky', kind);
+    if (window.MWBFX) window.MWBFX.setKind(kind);
     if (kind !== st.sky) { el.art.innerHTML = art(kind); st.sky = kind; }
     if (fc && !st.entered) { st.entered = true; el.art.classList.add('enter'); }
 
@@ -177,6 +178,7 @@
 
     el.pause.setAttribute('aria-checked', st.paused ? 'true' : 'false');
     el.refresh.disabled = st.paused || st.loading;
+    el.refresh.classList.toggle('busy', st.loading);
     el.refresh.textContent = st.loading ? '更新しています' : '今すぐ更新';
     el.hero.setAttribute('aria-busy', st.loading ? 'true' : 'false');
 
@@ -283,6 +285,14 @@
     load();
     el.city.addEventListener('change', function () {
       st.cityId = MWB.cityById(el.city.value).id; st.error = false; save(); render(); refresh(false);
+    });
+    document.addEventListener('pointerdown', function (e) {         // 押した場所から波を広げる
+      var b = e.target.closest && e.target.closest('.btn');
+      if (!b || b.disabled || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+      var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement('span');
+      s.className = 'rip'; s.style.width = s.style.height = d + 'px';
+      s.style.left = (e.clientX - r.left - d / 2) + 'px'; s.style.top = (e.clientY - r.top - d / 2) + 'px';
+      b.appendChild(s); setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 650);
     });
     el.refresh.addEventListener('click', function () { refresh(true); });
     el.pause.addEventListener('click', function () {

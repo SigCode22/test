@@ -52,6 +52,7 @@ button, select { font: inherit; color: inherit; }
 .hero[data-sky="storm"]        { --top: #272a52; --bot: #434b7c; }
 .hero[data-sky="fog"]          { --top: #4a6278; --bot: #5f7a91; }
 
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 2; }
 .brand { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .02em; }
 .pick { display: flex; align-items: center; gap: 8px; }
@@ -118,9 +119,26 @@ button, select { font: inherit; color: inherit; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .btn {
+  position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent;
   min-height: 48px; padding: 10px 20px; border-radius: 999px; cursor: pointer;
   border: 2px solid var(--navy); background: transparent; font-weight: 800; font-size: 16px;
+  transition: transform .15s cubic-bezier(.2,.7,.2,1), box-shadow .15s, background-color .25s, color .25s, border-color .25s;
 }
+/* 押した時: ぎゅっと沈む。指をのせられる画面では、浮かせる動きは出さない */
+.btn:active:not([disabled]) { transform: scale(.95); box-shadow: none; }
+@media (hover: hover) {
+  .btn:hover:not([disabled]) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(18,53,91,.22); }
+  .btn:hover:not([disabled]):active { transform: scale(.95); box-shadow: none; }
+}
+/* 押した場所から広がる波 */
+.btn .rip { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .28; transform: scale(0); animation: rip .6s ease-out forwards; }
+@keyframes rip { to { transform: scale(1); opacity: 0; } }
+/* 更新中: 光がよこに流れる */
+.btn.busy::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 220% 100%; animation: sweep 1.1s linear infinite; }
+@keyframes sweep { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+.btn[role="switch"]::after { transition: background-color .25s, color .25s, border-color .25s; }
+.btn[aria-checked="true"]::after { animation: pop .3s cubic-bezier(.2,.9,.3,1.4); }
+@keyframes pop { from { transform: scale(.8); } to { transform: scale(1); } }
 @media (prefers-color-scheme: dark) { .btn { border-color: #cfe3f5; } }
 .btn.main { background: var(--navy); color: #fff; border-color: var(--navy); }
 @media (prefers-color-scheme: dark) { .btn.main { background: #f2a33a; color: #12355b; border-color: #f2a33a; } }
@@ -157,4 +175,8 @@ button, select { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .art.enter { animation: none; }
   .meter i { transition: none; }
+  .btn, .btn[role="switch"]::after { transition: none; }
+  .btn:hover:not([disabled]), .btn:active:not([disabled]) { transform: none; }
+  .btn .rip, .btn.busy::before, .btn[aria-checked="true"]::after { animation: none; }
+  .btn.busy::before { opacity: .0; }
 }

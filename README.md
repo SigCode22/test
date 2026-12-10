@@ -53,3 +53,9 @@ python3 test/shots.py ./shots            # cần Chrome + playwright: chụp ả
 - Phông chữ là phông có sẵn của máy (trên iPhone: Hiragino). Không tải phông từ ngoài, nên không có yêu cầu nào khác ra ngoài.
 - Open-Meteo miễn phí chỉ cho mục đích phi thương mại.
 - Bản có AI chưa làm ở lần này.
+
+## うごく背景とボタンのうごき (fx.js / style.css)
+- 空の背景が天気ごとにうごく: 晴れ(光のすじ・光のつぶ)、夜(星・流れ星)、くもり、きり、雨(はねる)、雪、かみなり(いなずま)。本体 Effects.ino と同じ考え方。
+- ボタン: 押すと沈む・押した場所から波が広がる・PCではマウスをのせると浮く・更新中は光が流れる・スイッチは切りかえで ぽん と動く。
+- 止まる時: 画面が見えない間、「動きをへらす」設定の時（止まった絵を1枚だけ出す）。30コマ/秒まで。
+- 外には何も送らない（canvasと CSS だけ。新しい通信なし）。
